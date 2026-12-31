@@ -6,6 +6,8 @@ An IPTV player for Mac, Windows and Android (TVs, phones and tablets) [vibecoded
 with a live preview, full-screen zapping, catch-up, movies and series, recording, multi-view, and playback of
 DRM-protected channels (ClearKey and Widevine) from your own playlists.
 
+**[See it on the website: avein-tech.github.io](https://avein-tech.github.io/)**
+
 INDirect doesn't come with any channels. Add the playlist your provider gave you: an M3U link or file, an Xtream Codes
 login, or a Stalker portal.
 

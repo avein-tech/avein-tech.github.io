@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Playlists for INDirect</title>
+<meta name="description" content="How to write an M3U playlist for INDirect: films and series, protected channels, headers, backup links, YouTube channels and a logo.">
+<meta name="theme-color" content="#0d2145">
+<link rel="canonical" href="https://avein-tech.github.io/playlists.html">
+<link rel="icon" href="images/icon-64.png" type="image/png">
+<link rel="apple-touch-icon" href="images/icon-180.png">
+<link rel="preload" href="font/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Playlists for INDirect">
+<meta property="og:description" content="How to write an M3U playlist for INDirect: films and series, protected channels, headers, backup links, YouTube channels and a logo.">
+<meta property="og:url" content="https://avein-tech.github.io/playlists.html">
+<meta property="og:image" content="https://avein-tech.github.io/images/preview.png">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body class="paper">
+  <header class="top">
+        <a class="name" href="./"><img src="images/icon-64.png" width="34" height="34" alt="">INDirect</a>
+        <nav aria-label="This site">
+          <a href="./#features">Features</a>
+          <a href="./#download">Download</a>
+          <a class="more" href="./#questions">Questions</a>
+          <a class="more" href="playlists.html">Playlist guide</a>
+        </nav>
+      </header>
+  <main class="article">
+    <h1>Playlists for INDirect</h1>
+    <p>This guide is for people who write their own M3U playlist. If your provider gave you a link or a login, you don’t need it: go to <b>Settings → Add playlist</b> and fill it in.</p>
+    <p>INDirect takes:</p>
+    <ul><li><b>an M3U link or file.</b> Under <b>Load</b> you can choose everything, live TV only, or movies and series only.</li><li><b>an Xtream Codes login:</b> server, username and password.</li><li><b>a Stalker portal:</b> the portal’s address and your MAC address.</li></ul>
+    <p>To start from something that works, take a file from <a href="https://github.com/avein-tech/avein-tech.github.io/tree/main/examples">examples</a>: <code>my-channels.m3u</code> has a commented example of every kind of entry, and <code>vod-sample.m3u</code> plays open test films.</p>
+    <ul class="index"><li class="x"><a href="#movies-and-series">Movies and series</a></li><li class="x"><a href="#protected-channels">Protected channels</a></li><li class="x"><a href="#headers">Headers</a></li><li class="x"><a href="#backup-links">Backup links</a></li><li class="x"><a href="#youtube-channels">YouTube channels</a></li><li class="x"><a href="#provider-logo">Provider logo</a></li></ul>
+    <h2 id="movies-and-series">Movies and series</h2>
+    <p>One M3U can hold channels, movies and series together. INDirect sorts each entry by its link:</p>
+    <div class="table"><table><thead><tr><th>Goes to</th><th>When</th></tr></thead><tbody><tr><td>Movies</td><td>the link is a video file (<code>.mp4</code>, <code>.mkv</code>, <code>.avi</code>, <code>.m4v</code>, <code>.mov</code>), or the entry says <code>type=&quot;movie&quot;</code></td></tr><tr><td>Series</td><td>the link is a video file and the name has <code>S01E02</code> in it, or the entry says <code>type=&quot;series&quot;</code></td></tr><tr><td>Live TV</td><td>everything else (<code>.m3u8</code>, <code>.mpd</code>, <code>.ts</code>), or the entry says <code>type=&quot;live&quot;</code></td></tr></tbody></table></div>
+    <p>HLS and DASH movies and episodes look like channels, so give them <code>type=&quot;movie&quot;</code> or <code>type=&quot;series&quot;</code>:</p>
+    <pre tabindex="0"><code>#EXTINF:-1 type=&quot;movie&quot; tvg-logo=&quot;https://cdn.example.com/posters/big-film.jpg&quot; group-title=&quot;Action&quot;,Big Film (2024)
+https://cdn.example.com/vod/big-film/manifest.mpd
+#EXTINF:-1 type=&quot;series&quot; tvg-logo=&quot;https://cdn.example.com/posters/my-show.jpg&quot; group-title=&quot;Drama&quot;,My Show S01E01
+https://cdn.example.com/vod/my-show/s01e01/index.m3u8
+#EXTINF:-1 type=&quot;series&quot; group-title=&quot;Drama&quot;,My Show S01E02
+https://cdn.example.com/vod/my-show/s01e02/index.m3u8</code></pre>
+    <ul><li>The text after the comma is the title, and <code>(2024)</code> at the end is the year.</li><li><code>tvg-logo</code> is the poster and <code>group-title</code> the category.</li><li>Episodes with the same show name and the same <code>group-title</code> become one series.</li></ul>
+    <h3 id="plot-cast-and-posters">Plot, cast and posters</h3>
+    <p>These come from <a href="https://www.themoviedb.org">TheMovieDB</a> by themselves. INDirect looks for the title by name, and the name has to be the same as on TheMovieDB. Capitals, punctuation and tags such as <code>[4K]</code> or <code>1080p</code> don’t matter. Add the year when more titles have the same name.</p>
+    <p>When it finds the wrong title or none, add an id. Names that aren’t in Latin letters, such as Hindi ones, always need an id. For a series, put it on the first episode.</p>
+    <div class="table"><table><thead><tr><th>Attribute</th><th>Also works</th><th>Example</th></tr></thead><tbody><tr><td><code>tvg-tmdb</code></td><td><code>tmdb</code>, <code>tmdb-id</code>, <code>tmdb_id</code></td><td><code>27205</code>, or the link of the page on TheMovieDB</td></tr><tr><td><code>tvg-imdb</code></td><td><code>imdb</code>, <code>imdb-id</code>, <code>imdb_id</code></td><td><code>tt1375666</code>, or the link of the page on IMDb</td></tr></tbody></table></div>
+    <h2 id="protected-channels">Protected channels</h2>
+    <p>INDirect reads the same lines as Kodi, TiviMate and OTT Navigator:</p>
+    <pre tabindex="0"><code>#KODIPROP:inputstream.adaptive.license_type=clearkey
+#KODIPROP:inputstream.adaptive.license_key=&lt;key id>:&lt;key>
+#EXTINF:-1 tvg-id=&quot;ch1&quot; group-title=&quot;Movies&quot;,Channel One
+https://example.com/channel1/manifest.mpd
+
+#KODIPROP:inputstream.adaptive.license_type=com.widevine.alpha
+#KODIPROP:inputstream.adaptive.license_key=https://licence.example.com/wv|X-Token=abc|R{SSM}|
+#EXTINF:-1,Channel Two
+https://example.com/channel2/manifest.mpd</code></pre>
+    <ul><li><b>ClearKey:</b> <code>key id:key</code> pairs in hex or base64 (several with commas between them), JSON key sets, or the address of your key server.</li><li><b>Widevine:</b> the address of the licence server, also in Kodi’s form <code>address|headers|body|response</code>. Without one, INDirect uses the address in the stream itself, if it has one.</li><li><code>inputstream.adaptive.drm_legacy</code> and the newer <code>inputstream.adaptive.drm</code> work too.</li></ul>
+    <p>Protected channels can’t be recorded.</p>
+    <h2 id="headers">Headers</h2>
+    <p>A channel can send its own headers. All of these work:</p>
+    <pre tabindex="0"><code>#EXTVLCOPT:http-user-agent=MyIPTV/1.0
+#EXTVLCOPT:http-referrer=https://www.example.com/
+#EXTHTTP:{&quot;cookie&quot;:&quot;session=abc123&quot;}
+#KODIPROP:inputstream.adaptive.stream_headers=User-Agent=MyIPTV/1.0&amp;Referer=https://www.example.com/
+https://cdn.example.com/live/movies/index.m3u8|User-Agent=MyIPTV/1.0&amp;Referer=https://www.example.com/</code></pre>
+    <h2 id="backup-links">Backup links</h2>
+    <p>Put more addresses of the same channel between <code>#EXTINF</code> and the link. INDirect tries them in order when the channel can’t be played:</p>
+    <pre tabindex="0"><code>#EXTINF:-1 tvg-id=&quot;news.mychannels&quot; group-title=&quot;News&quot;,My News
+#EXTBACKUP:https://backup.example.com/live/news/index.m3u8
+#EXTBACKUP:https://third.example.com/news.m3u8|User-Agent=MyApp
+https://cdn.example.com/live/news/index.m3u8</code></pre>
+    <p>A backup uses the channel’s own headers and DRM lines, unless it has headers of its own after <code>|</code>.</p>
+    <h2 id="youtube-channels">YouTube channels</h2>
+    <p>A YouTube link plays in YouTube’s own player inside INDirect and is listed like any live channel:</p>
+    <pre tabindex="0"><code>#EXTINF:-1 type=&quot;youtube&quot; tvg-logo=&quot;https://cdn.example.com/logo.png&quot; group-title=&quot;YouTube&quot;,My Live Channel
+https://www.youtube.com/channel/UCxxxxxxxxxxxxxxxxxxxxxx/live</code></pre>
+    <p><code>youtube.com/watch?v=…</code>, <code>youtu.be/…</code> and <code>/live/…</code> links work too. <code>@name</code> links don’t: use the channel’s <code>UC…</code> id. The channel’s owner has to allow embedding, and these channels can’t be recorded.</p>
+    <h2 id="provider-logo">Provider logo</h2>
+    <p>Put your logo on the picture of every channel in the playlist, on the first line:</p>
+    <pre tabindex="0"><code>#EXTM3U x-watermark=&quot;https://cdn.example.com/logo.png&quot; x-watermark-opacity=&quot;0.8&quot; x-watermark-width=&quot;160&quot; x-watermark-position=&quot;bottom-right&quot; x-watermark-margin=&quot;48,40&quot;</code></pre>
+    <div class="table"><table><thead><tr><th>Attribute</th><th>Without it</th><th>Values</th></tr></thead><tbody><tr><td><code>x-watermark</code></td><td></td><td>the address of the picture; a PNG with transparency looks best</td></tr><tr><td><code>x-watermark-opacity</code></td><td><code>0.8</code></td><td><code>0</code> to <code>1</code>, or <code>80%</code></td></tr><tr><td><code>x-watermark-width</code></td><td><code>160</code></td><td>pixels on a 1920×1080 picture, or <code>%</code> of its width</td></tr><tr><td><code>x-watermark-height</code></td><td>from the logo’s shape</td><td>the same, of its height</td></tr><tr><td><code>x-watermark-position</code></td><td><code>bottom-right</code></td><td><code>top-left</code>, <code>top-right</code>, <code>bottom-left</code>, <code>bottom-right</code>, or <code>1700,60</code> (from the left and the top)</td></tr><tr><td><code>x-watermark-margin</code></td><td><code>48,40</code></td><td>distance from the edges: <code>x,y</code>, or one number for both</td></tr></tbody></table></div>
+    <p>The logo doesn’t show in multi-view, on radio channels, or on movies, series and recordings.</p>
+  </main>
+  <footer class="foot">
+    <nav aria-label="More">
+      <a href="https://github.com/avein-tech/avein-tech.github.io">GitHub</a>
+      <a href="https://github.com/avein-tech/avein-tech.github.io/releases">All versions</a>
+      <a href="playlists.html">Playlist guide</a>
+      <a href="https://github.com/avein-tech/avein-tech.github.io/blob/main/LICENSE">Licence</a>
+    </nav>
+    <p>INDirect doesn’t provide any channels, films or series. The names of other products belong to their owners. INDirect is under the MIT licence. The apps contain FFmpeg, which is under the GNU LGPL 2.1 or later; its source code is in every release.</p>
+  </footer>
+</body>
+</html>
