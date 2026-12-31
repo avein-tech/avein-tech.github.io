@@ -146,10 +146,18 @@ if (evening) {
 
 // ---------------------------------------------------------------- the newest release
 
-const FILES = { mac: /arm64\.dmg$/, windows: /windows\.exe$/, android: /android\.apk$/ };
+const FILES = { mac: /arm64\.dmg$/, windows: /windows\.exe$/, android: /android\.apk$/, lg: /lg-test\.ipk$/, samsung: /samsung-test\.wgt$/, iphone: /iphone-test\.ipa$/ };
 const NAMES = { mac: 'Mac', windows: 'Windows', android: 'Android' };
 const agent = navigator.userAgent;
 const system = /Android/.test(agent) ? 'android' : /Windows/.test(agent) ? 'windows' : /Macintosh/.test(agent) && navigator.maxTouchPoints < 2 ? 'mac' : null;
+
+// There's only a test version for these, with steps of its own.
+const test = /iPhone|iPad/.test(agent) || (/Macintosh/.test(agent) && navigator.maxTouchPoints > 1) ? 'iPhone and iPad' : /Web0S|webOS/.test(agent) ? 'LG TVs' : /Tizen/.test(agent) ? 'Samsung TVs' : null;
+const main = document.querySelector('[data-main]');
+if (main && test) {
+  main.href = '#tests';
+  main.querySelector('small').textContent = `Test version for ${test}`;
+}
 
 async function newest() {
   try {
@@ -183,7 +191,6 @@ if (document.querySelector('[data-file]'))
         // This person's own device first
         const mine = document.querySelector(`.devices [data-file="${key}"]`).closest('li');
         mine.parentElement.prepend(mine);
-        const main = document.querySelector('[data-main]');
         main.href = file.url;
         main.querySelector('b').textContent = `Download for ${NAMES[key]}`;
         main.querySelector('small').textContent = `Version ${version}, ${size}`;

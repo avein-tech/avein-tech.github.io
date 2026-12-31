@@ -21,6 +21,15 @@ login, or a Stalker portal.
 | Windows 10 or 11, 64-bit and 32-bit | the one ending in `windows.exe` |
 | Android TV, Fire TV, TV boxes, phones and tablets, Android 7.1 or later | the one ending in `android.apk` |
 
+**Test versions** are new and haven't been tried on real devices yet. They need more steps:
+[how to install them](https://avein-tech.github.io/#tests).
+
+| Device | File |
+| --- | --- |
+| LG TVs from 2020 on | the one ending in `lg-test.ipk` |
+| Samsung TVs from 2020 on | the one ending in `samsung-test.wgt`; it's signed for your TV when you install it |
+| iPhone and iPad, iOS 17 or later | the one ending in `iphone-test.ipa`; it's signed with your Apple ID when you install it |
+
 GitHub adds "Source code" files to every release by itself. They only contain this page and the playlist guide, not the
 app.
 

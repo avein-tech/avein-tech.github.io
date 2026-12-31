@@ -232,6 +232,49 @@
         </details>
       </li>
     </ul>
+    <section class="tests" id="tests">
+      <h3>Test versions</h3>
+      <p>For Samsung and LG TVs, iPhones and iPads. They’re new and haven’t been tried on real devices yet, so something may not work. Installing them takes a few more steps.</p>
+      <p>On the TVs, recordings, downloads, multi-view, picture in picture and pausing live TV are missing. iPhones can’t play channels protected with Widevine, and INDirect has to be open there for a planned recording.</p>
+      <ul class="devices">
+      <li>
+        <div><h4>LG TVs</h4><p>From 2020 on (webOS 5 or later).</p></div>
+        <a class="button" href="https://github.com/avein-tech/avein-tech.github.io/releases/latest" data-file="lg"><b>Download</b><small>from GitHub</small></a>
+        <details><summary>How to install it</summary>
+          <ol class="steps">
+            <li>Make a free account at <a href="https://webostv.developer.lge.com">webostv.developer.lge.com</a>.</li>
+            <li>On the TV, get the app <b>Developer Mode</b> from LG’s store. Log in there and switch <b>Dev Mode Status</b> on. The TV restarts.</li>
+            <li>Open Developer Mode again and switch <b>Key Server</b> on. It shows a passphrase.</li>
+            <li>On a computer in the same network, open the free program <a href="https://github.com/webosbrew/dev-manager-desktop">webOS Dev Manager</a>. Add the TV with its address and the passphrase, then install the file under <b>Apps</b>.</li>
+          </ol>
+          <p>Developer Mode runs out after a while. Press <b>EXTEND</b> in it before that, or the TV removes INDirect.</p>
+        </details>
+      </li>
+      <li>
+        <div><h4>Samsung TVs</h4><p>From 2020 on (Tizen 5.5 or later).</p></div>
+        <a class="button" href="https://github.com/avein-tech/avein-tech.github.io/releases/latest" data-file="samsung"><b>Download</b><small>from GitHub</small></a>
+        <details><summary>How to install it</summary>
+          <ol class="steps">
+            <li>On the TV, open <b>Apps</b>, then <b>App Settings</b>, and type 12345 with the remote. Switch <b>Developer mode</b> on and enter the address of your computer or phone.</li>
+            <li>Restart the TV: hold the power button until the logo shows.</li>
+            <li>On that computer or phone, open the free app <a href="https://github.com/Apps2Samsung/Apps2Samsung">Apps2Samsung</a>, choose the TV and the file, and press <b>Install</b>. The first time, you sign in to Samsung there, because a TV only takes apps that are signed for it.</li>
+          </ol>
+        </details>
+      </li>
+      <li>
+        <div><h4>iPhone and iPad</h4><p>iOS 17 or later, and a Mac or Windows PC to install it.</p></div>
+        <a class="button" href="https://github.com/avein-tech/avein-tech.github.io/releases/latest" data-file="iphone"><b>Download</b><small>from GitHub</small></a>
+        <details><summary>How to install it</summary>
+          <ol class="steps">
+            <li>On the computer, open the free program <a href="https://sideloadly.io">Sideloadly</a> and connect the iPhone with a cable.</li>
+            <li>Drag the file into Sideloadly, enter your Apple ID and press <b>Start</b>.</li>
+            <li>On the iPhone, go to <b>Settings, General, VPN &amp; Device Management</b> and trust your Apple ID. Then switch <b>Developer Mode</b> on under <b>Settings, Privacy &amp; Security</b>.</li>
+          </ol>
+          <p>With a free Apple ID, INDirect works for 7 days. Sideloadly can renew it by itself while the iPhone is near that computer.</p>
+        </details>
+      </li>
+      </ul>
+    </section>
 
     <section class="first">
       <h2>The first start</h2>
@@ -249,7 +292,7 @@
         <details><summary>Which playlists work?</summary><p>An M3U link or file, an Xtream Codes login, or a Stalker portal. If you write an M3U yourself, the <a href="playlists.html">playlist guide</a> shows everything you can put in it.</p></details>
         <details><summary>Why does my computer warn me?</summary><p>Apple and Microsoft want developers to pay for a certificate, and INDirect has none. That’s why your computer says it doesn’t know the app. The steps under Download show how to open it anyway.</p></details>
         <details><summary>Why can’t I record a channel?</summary><p>Channels with copy protection can’t be recorded, and neither can YouTube channels.</p></details>
-        <details><summary>Does it work on my TV?</summary><p>If it’s an Android TV, a Google TV, a TV box or a Fire TV with Android 7.1 or later, yes.</p></details>
+        <details><summary>Does it work on my TV?</summary><p>If it’s an Android TV, a Google TV, a TV box or a Fire TV with Android 7.1 or later, yes. For Samsung and LG TVs from 2020 on there are <a href="#tests">test versions</a>.</p></details>
       </div>
     </section>
   </section>

@@ -217,8 +217,13 @@ h3 { font-size: 24px; line-height: 1.2; font-weight: 650; letter-spacing: -0.01e
 .about { margin-top: 12px; color: var(--ink-soft); }
 .devices { margin-top: 40px; border-bottom: 1px solid var(--rule); }
 .devices > li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 14px 32px; align-items: center; padding: 26px 0; border-top: 1px solid var(--rule); }
-.devices h3 + p { margin-top: 3px; color: var(--ink-soft); }
+.devices h4 { margin: 0; font-size: 24px; line-height: 1.2; font-weight: 650; letter-spacing: -0.01em; }
+.devices :is(h3, h4) + p { margin-top: 3px; color: var(--ink-soft); }
 .devices .button { min-width: 176px; }
+.tests { margin-top: clamp(56px, 7vw, 88px); }
+.tests > h3 { font-size: clamp(27px, 3vw, 36px); font-stretch: 118%; font-weight: 700; letter-spacing: -0.02em; }
+.tests > p { max-width: 46em; margin-top: 12px; color: var(--ink-soft); }
+.tests .devices { margin-top: 28px; }
 details { max-width: 46em; }
 summary { width: fit-content; font-weight: 600; cursor: pointer; }
 summary::marker { color: var(--chosen); }
